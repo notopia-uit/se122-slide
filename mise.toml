@@ -2,9 +2,9 @@
 
 [tools]
 just = "latest"
-node = "25"
+node = "latest"
 "npm:skills" = "latest"
-pnpm = "10"
+pnpm = "12"
 
 [shell_alias]
 pi = "pnpm install"
