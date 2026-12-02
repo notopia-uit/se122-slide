@@ -1,598 +1,620 @@
-# Notopia — Product presentation content
+# Notopia — Đồ án 2 presentation content
 
-**Audience:** a teacher reviewing the product from a user/client perspective.
-This presentation explains what Notopia does, what changed, and how the new
-features help users—not how the services are implemented.
+- **Course:** Đồ án 2 · SE122.R11.
+- **Audience:** cô Yến; project progress, implementation choices, and learning outcomes.
+- **Scope:** October–November 2026 development, with deployment status updated from the review.
+- **Format:** English slide text; brief Vietnamese speaker notes in Markdown comments.
+- **Length:** 24 slides · approximately 20–25 minutes.
+- **Status:** content draft only. `slides.md`, `pages/`, and the exported deck are unchanged.
+- **Inputs:** [review](review-content.md), [email thread](email.md), SE121 deck, and source references below.
 
-- **Scope:** development from October 2 to November 30, 2026.
-- **Format:** English on-screen text; natural Vietnamese speaker notes.
-- **Suggested delivery:** approximately 15–20 minutes, plus questions.
-- **Structure:** 20 main slides, including a feature walkthrough.
-- **Technical evidence:** retained separately in [presentation-content.md](presentation-content.md).
-- **Current state:** this revised draft is not yet reflected in `slides.md` or
-  `pages/progress-*.md`. The previously built presentation is unchanged.
+## Presentation direction
 
-## Presentation approach
+- Continue the SE121 presentation; do not pitch a new commercial product.
+- Introduce Notopia as a student project for organizing study and project notes.
+- Recap existing features briefly; focus on what the team implemented and learned.
+- Keep useful technical terms: entitlements, streaming, transactional outbox, Helm, GitOps.
+- Use screenshots for features and dashboards; a compact gallery for the technology recap.
+- No broad claims about productivity, user adoption, production readiness, or solved user pain.
+- Remove the standalone everyday-UX/error-handling slide.
+- Finish with “Thank You”, not a questions slide.
 
-- Lead with a user's need, then show the feature that addresses it.
-- Prefer product screenshots and short examples to architecture diagrams.
-- Keep existing features as a brief recap; spend most time on new capabilities.
-- Describe plans through user benefits, not backend enforcement.
-- Explain Commit only as a user action needed to make updated content searchable.
-- Keep payment testing and unfinished work honest, but put detailed test evidence
-  and implementation caveats in preparation notes rather than on every slide.
-
-“Visual / capture later” is a placeholder instruction, not an existing image or
-proof that a demonstration has been verified. Example prompts below are suggested
-demo inputs; rehearse them before presenting.
+**Notes convention:** each slide's `<!-- ... -->` block is intended to become its
+presenter notes when transferred to the deck. Keep bullets short; do not display
+them on screen. Visual instructions are capture suggestions, not existing images.
 
 ## Slide 01 — Notopia
 
 ### On-screen content
 
-**Collaborative Notes, Now with AI Assistance**
+**Đồ án 2 · SE122.R11**
 
-Organize ideas. Work together. Get help with your notes.
+Collaborative note-taking · Development progress
 
-Development progress · October 2–November 30, 2026
+Trần Nguyễn Thái Bình · 23520161  
+Nguyễn Thái Gia Nguyễn · 23521049
 
-[Course] · [Team / presenters]
+Supervisor: Trần Thị Hồng Yến
 
-### Speaker notes — Vietnamese
+<!--
+- Giới thiệu ngắn nhóm, đề tài.
+- Tiếp nối Notopia từ SE121.
+- Trọng tâm kỳ này: Billing, AI, triển khai và giám sát.
+-->
 
-Giới thiệu ngắn về nhóm và Notopia. Kỳ trước, nhóm đã trình bày chức năng ghi chú
-và cộng tác. Lần này nhóm muốn giới thiệu những điểm mới từ góc nhìn người dùng:
-AI hỗ trợ làm việc với ghi chú, các gói sử dụng và một số cải thiện khi dùng ứng dụng.
-
-## Slide 02 — What We Will Show
-
-### On-screen content
-
-1. A quick look at Notopia
-2. New AI-assisted workflows
-3. Plans and workspace management
-4. Current progress and next steps
-
-### Speaker notes — Vietnamese
-
-Đầu tiên nhóm nhắc lại Notopia giải quyết nhu cầu gì. Sau đó nhóm giới thiệu
-các tình huống sử dụng AI, cách chọn gói cho workspace, và những phần nhóm
-muốn hoàn thiện tiếp. Bài này tập trung vào trải nghiệm sản phẩm, không đi sâu
-vào kiến trúc bên trong.
-
-## Slide 03 — When Notes Become Hard to Use
+## Slide 02 — Presentation Overview
 
 ### On-screen content
 
-**Collecting information is only the beginning.**
+1. SE121 recap and Đồ án 2 objectives
+2. Billing, subscriptions, and entitlement enforcement
+3. AI assistant and document lifecycle
+4. Kubernetes deployment and observability
+5. Current status and next steps
 
-- Which note contains the information I need?
-- How do I catch up on a long document?
-- Can I improve a draft without rewriting everything?
-- How can our team keep working in one shared space?
+<!--
+- Nhắc nền tảng cũ, không trình bày lại toàn bộ.
+- Tính năng đi kèm cách triển khai và kết quả kiểm thử.
+-->
+
+## Slide 03 — Continuing from SE121
+
+### On-screen content
+
+**Notopia: a collaborative note-taking project**
+
+- Workspaces, folders, and rich-text notes
+- Real-time collaborative editing
+- Links, tags, search, and note graphs
+- Workspace roles and permissions
+
+Example use: organizing course notes and sharing project documentation.
 
 ### Visual / capture later
 
-A workspace with several clearly named sample notes. Use fictional, non-sensitive content.
+One workspace screenshot showing the note tree and collaborative editor.
+Reuse a relevant SE121 screenshot if it still matches the application.
 
-### Speaker notes — Vietnamese
+<!--
+- SE121: ghi chú, tổ chức nội dung, cộng tác.
+- Ví dụ: tài liệu môn học, ghi chú họp nhóm, tài liệu đồ án.
+- Không khẳng định đã có nhiều người dùng hoặc đo hiệu quả.
+-->
 
-Ví dụ một nhóm làm đồ án có ghi chú họp, yêu cầu và tài liệu nghiên cứu.
-Khi số lượng ghi chú tăng lên, người dùng không chỉ cần chỗ để lưu mà còn cần
-tìm lại, hiểu và tiếp tục sử dụng nội dung đó.
-
-Đây là tình huống minh họa cho nhu cầu sản phẩm, không phải kết quả khảo sát
-người dùng hay số liệu chứng minh hiệu quả.
-
-## Slide 04 — A Quick Look at Notopia
+## Slide 04 — Đồ án 2 Objectives
 
 ### On-screen content
 
-**A shared workspace for your team's knowledge**
+**Extend the existing project**
 
-- Organize notes in workspaces and folders.
-- Write and edit together.
-- Connect related ideas through links and graphs.
-- Find information across your notes.
-- Choose who can view or edit.
+- Introduce workspace subscriptions and plan-based limits
+- Integrate AI with notes, permissions, and usage control
+- Improve revision retention and collaboration persistence
+- Deploy a development environment with operational visibility
 
-### Visual / capture later
+**Learning focus:** cross-service rules, external integrations, and deployment.
 
-One workspace screenshot showing the note tree and editor.
-If useful, add a small graph screenshot rather than another full slide.
+<!--
+- Mục tiêu học tập và hoàn thiện đồ án.
+- Billing không chỉ là màn hình giá; cần enforce ở các service.
+- AI cần quyền truy cập, quota và xác nhận thay đổi.
+- Triển khai development ≠ sẵn sàng production.
+-->
 
-### Speaker notes — Vietnamese
-
-Đây là phần nền tảng đã có từ kỳ trước. Người dùng có thể tổ chức tài liệu,
-cùng chỉnh sửa và xem mối liên hệ giữa các ghi chú.
-
-Nhóm chỉ nhắc lại nhanh để thầy/cô có hình dung chung trước khi xem những phần mới.
-Chi tiết cập nhật nội dung cho tìm kiếm sẽ được giải thích ở phần sử dụng sau.
-
-## Slide 05 — What Is New?
+## Slide 05 — Technology Recap
 
 ### On-screen content
 
-| Previously | New in this development period |
+| Area | Main technologies |
 | --- | --- |
-| Find and read notes manually | Ask an AI assistant to find and summarize notes |
-| Edit notes yourself or with teammates | Request AI suggestions and review them |
-| Subscription plans were a future direction | Free, Plus, and Pro plan support |
-| Manually confirm updated note versions | Automatic version creation on supported plans |
-
-**The same workspace, with more help getting things done.**
-
-### Speaker notes — Vietnamese
-
-Không phải mọi chức năng đều mới. Phần mới chủ yếu mở rộng cách người dùng
-làm việc trên workspace đã có: tìm và hiểu nội dung với AI, nhận gợi ý chỉnh sửa,
-và sử dụng các khả năng khác nhau theo gói.
-
-Phần quản lý gói đã có xử lý phía hệ thống và thanh toán thử nghiệm; giao diện
-quản lý gói trong ứng dụng vẫn cần hoàn thiện. Nhóm sẽ nói rõ ở cuối.
-
-## Slide 06 — Ask the Assistant to Find a Note
-
-### On-screen content
-
-**Start with a question instead of opening every document.**
-
-- Ask for information from your workspace notes.
-- Find relevant notes to read further.
-- Add specific notes as references for your request.
-
-**Example request**
-
-“Find the notes about our project requirements.”
+| Web client | Next.js, React, shadcn/ui |
+| Collaborative editor | BlockNote, Yjs, Hocuspocus |
+| Services and contracts | Go, NestJS, REST/OpenAPI, gRPC |
+| Data and events | PostgreSQL, Meilisearch, Kafka/Redpanda, Redis/Valkey |
+| New integrations and operations | Stripe sandbox, AI SDK, Helm, Flux, OpenTelemetry, Grafana |
 
 ### Visual / capture later
 
-Assistant conversation showing a search request and relevant note references.
+Reuse the SE121-style technology gallery (`components/TechstackGallery.vue`)
+for a brief recap. Show only selected technologies; no dependency-version tour.
+Stripe, AI SDK, Helm, and Flux may need separate labels in the eventual deck.
 
-### Speaker notes — Vietnamese
+<!--
+- Nhắc ngắn vai trò từng nhóm công nghệ.
+- Giữ nền tảng SE121; bổ sung Billing, AI và vận hành.
+- Không đi lại toàn bộ nội dung thư viện kỳ trước.
+-->
 
-Người dùng có thể bắt đầu bằng một câu hỏi thay vì mở từng ghi chú.
-Assistant hỗ trợ tìm nội dung trong workspace và đưa ra các ghi chú để đọc tiếp.
-Người dùng cũng có thể đính kèm ghi chú cụ thể để làm rõ yêu cầu.
-
-Assistant tìm trên nội dung đã được xác nhận bằng Commit và cập nhật cho tìm kiếm.
-Không nên nói rằng nó luôn nhìn thấy mọi ký tự vừa được gõ trong tất cả ghi chú.
-
-## Slide 07 — Understand a Long Note Faster
-
-### On-screen content
-
-**Get an overview before reading the details.**
-
-- Request a summary of a note.
-- Ask for its main points.
-- Ask follow-up questions about the content.
-- Check the original note when details matter.
-
-**Example request**
-
-“Summarize this meeting note and list its main decisions.”
-
-### Visual / capture later
-
-A short assistant summary beside the original sample meeting note.
-
-### Speaker notes — Vietnamese
-
-Ví dụ khi một thành viên chưa đọc ghi chú cuộc họp, họ có thể nhờ AI tóm tắt
-để nắm nội dung trước rồi quay lại tài liệu gốc khi cần.
-
-AI là công cụ hỗ trợ đọc hiểu, không phải nguồn thông tin luôn chính xác.
-Người dùng vẫn cần đối chiếu những nội dung quan trọng. Nhóm không đưa con số
-tiết kiệm thời gian khi chưa có đo lường.
-
-## Slide 08 — Improve a Note with AI
+## Slide 06 — Progress Through the Reporting Period
 
 ### On-screen content
 
-**Ask for help. Review the result. Keep the final decision.**
-
-1. Select an existing note.
-2. Describe the change you want.
-3. Inspect the suggested changes.
-4. Choose **Accept** or **Discard**.
-
-**Example request**
-
-“Make this introduction clearer and more concise.”
-
-### Visual / capture later
-
-The assistant beside its target note, with a pending suggestion and visible
-Accept / Discard controls.
-
-### Speaker notes — Vietnamese
-
-AI có thể hỗ trợ chỉnh sửa một ghi chú đang có. Người dùng nêu yêu cầu,
-xem gợi ý và quyết định có áp dụng hay không.
-
-Điểm chính cần nhấn mạnh là quyền quyết định vẫn ở người dùng. Đây không phải
-chế độ tự ý sửa hàng loạt tài liệu: mỗi tác vụ chỉnh sửa có một ghi chú mục tiêu.
-Sau khi Accept, việc xác nhận phiên bản bằng Commit vẫn là bước riêng.
-
-## Slide 09 — Get Help Inside the Editor
-
-### On-screen content
-
-**Stay with the note you are working on.**
-
-- Use AI assistance directly in the editor.
-- Request generated or revised content.
-- Review the suggestion before accepting it.
-
-**Two ways to work**
-
-Workspace assistant for questions and note tasks.  
-Editor assistance while writing.
-
-### Visual / capture later
-
-One inline AI interaction in the editor. Prefer a small, readable change.
-
-### Speaker notes — Vietnamese
-
-Ngoài trang assistant, người dùng còn có thể sử dụng AI ngay trong editor.
-Như vậy có hai cách làm việc: hỏi và thao tác từ assistant, hoặc nhận hỗ trợ
-ngay khi đang viết ghi chú.
-
-Chỉ cần minh họa một thao tác rõ ràng, không cần giải thích thư viện editor
-hay cách model được gọi ở phía sau.
-
-## Slide 10 — Walkthrough: From Meeting Notes to a Clearer Draft
-
-### On-screen content
-
-**One simple team scenario**
-
-1. Find the meeting note.
-2. Ask for a summary.
-3. Request a clearer introduction.
-4. Review and accept the suggestion.
-5. Confirm the updated version with **Commit**.
-
-**Find → Understand → Improve → Review**
-
-### Visual / capture later
-
-Three screenshots: assistant retrieval, pending edit review, and accepted result
-with the Commit control.
-
-### Speaker notes — Vietnamese
-
-Dùng xuyên suốt một ghi chú cuộc họp ngắn để câu chuyện dễ theo dõi.
-Nhóm tìm ghi chú, xem tóm tắt, yêu cầu viết lại phần mở đầu rồi kiểm tra kết quả.
-Cuối cùng dùng Commit để xác nhận phiên bản mới.
-
-Sau khi tìm kiếm được cập nhật, nội dung phiên bản đó có thể được tìm lại.
-Không cần trình bày quá trình xử lý bên trong; chỉ giải thích đây không phải
-thay đổi xuất hiện tức thì trong kết quả tìm kiếm.
-
-### Preparation only — not on screen
-
-Rehearse with an accessible, already committed note and sufficient AI allowance.
-Check the model connection and the full review flow. If it has not been rehearsed
-successfully, use verified screenshots and call this a walkthrough, not a live demo.
-
-## Slide 11 — Keep Collaboration at the Center
-
-### On-screen content
-
-**AI assistance builds on shared editing.**
-
-- Keep working with teammates in the same note.
-- Review AI suggestions before applying them.
-- Use **Commit** to confirm an updated version for search and AI retrieval.
-- Supported plans can create versions automatically.
-
-### Visual / capture later
-
-The note editor with collaborator indicators and the Commit control.
-
-### Speaker notes — Vietnamese
-
-Cộng tác là chức năng đã có; AI bổ sung một cách hỗ trợ chứ không thay thế
-người cùng làm việc.
-
-Giải thích Commit bằng ngôn ngữ sử dụng: nội dung đang chỉnh sửa được lưu và đồng bộ,
-nhưng cần xác nhận một phiên bản để phần tìm kiếm và assistant tra cứu nội dung đó.
-Accept gợi ý AI chưa đồng nghĩa với Commit.
-
-Automatic commit có thể giảm thao tác này tùy gói, nhưng không nên hứa tìm kiếm
-luôn cập nhật ngay sau mỗi thay đổi. Demo có nhiều người cộng tác cần được thử trước.
-
-## Slide 12 — Plans for Different Workspace Needs
-
-### On-screen content
-
-**Free · Plus · Pro**
-
-- Different workspaces can have different usage needs.
-- Plans offer different features and usage limits.
-- A workspace can move to another plan as its needs change.
-
-**Subscription support is currently in payment testing.**
-
-### Visual / capture later
-
-A simple text comparison of the three plan names.
-Do not use a mock pricing screen as if it were an implemented interface.
-
-### Speaker notes — Vietnamese
-
-Gói sử dụng là phần mới so với kỳ trước. Người dùng có nhu cầu khác nhau về
-thành viên, AI hoặc lịch sử ghi chú, nên hệ thống hỗ trợ Free, Plus và Pro.
-
-Ở đây nhóm trình bày ý nghĩa của các gói, không đi vào cách các service kiểm tra
-quyền lợi. Thanh toán đang dùng môi trường thử nghiệm, chưa phải mở bán thật.
-Không đưa giá hoặc số lượng cụ thể khi chưa kiểm tra cấu hình hiện tại.
-
-## Slide 13 — What Can Differ Between Plans?
-
-### On-screen content
-
-| Workspace need | Plan-dependent capability |
+| Report | Main progress |
 | --- | --- |
-| Working with a team | Member allowance |
-| Using AI regularly | Monthly AI allowance |
-| Exploring connected ideas | Graph availability and exploration depth |
-| Keeping previous work | Note-version and trash retention |
-| Reducing manual steps | Automatic version creation |
-
-**Choose based on how the workspace will be used.**
-
-### Speaker notes — Vietnamese
-
-Bảng này chuyển các giới hạn thành nhu cầu dễ hiểu: nhóm cần bao nhiêu thành viên,
-dùng AI thường xuyên không, muốn giữ lịch sử trong bao lâu.
-
-Đây là các khả năng thay đổi theo gói, không phải khẳng định gói nào có số lượng
-cụ thể. Nếu thầy/cô hỏi, nhóm có thể mở cấu hình đã kiểm tra để giải thích thêm.
-Quyền lợi gói cũng không thay thế quyền xem hoặc chỉnh sửa của từng thành viên.
-
-## Slide 14 — Choosing and Managing a Subscription
-
-### On-screen content
-
-**A simple subscription journey**
-
-Choose a plan → Complete checkout → Use the plan's features
-
-- Stripe-hosted checkout in test mode.
-- Support for plan changes and cancellation.
-- Refund support for eligible cases.
-
-**Selected payment scenarios have been tested; in-app plan management is still being completed.**
+| October 4 | Frontend refactor, inline AI and chat UI preparation |
+| October 25 | Billing service, subscription enforcement, revision sweeper |
+| November 3 | AI service integration, streaming, tools, and usage control |
+| November 24 | Billing reliability, selected sandbox UAT, Helm and homelab preparation |
+| Current update | Development environment deployed; monitoring dashboards available |
 
 ### Visual / capture later
 
-A Stripe sandbox Checkout screenshot. Redact personal and payment identifiers.
-Do not show an unfinished in-app billing flow as a complete experience.
+A simple timeline; avoid screenshots of private email.
 
-### Speaker notes — Vietnamese
+<!--
+- Mốc theo email báo cáo, không phải ngày merge từng commit.
+- Góp ý cô: streaming, quota, API key phía server, rate limit, container/Helm.
+- Báo cáo 24/11 chưa triển khai; review hiện tại cập nhật đã có development.
+- Phần AI đã báo cáo trước: tóm tắt tích hợp, không kể như mới hoàn thành sau 24/11.
+-->
 
-Từ góc nhìn người dùng, quy trình là chọn gói, thanh toán và sử dụng quyền lợi.
-Phần xử lý đã có và một số luồng được ghi nhận kiểm thử trong Stripe sandbox:
-mua Plus tháng, hủy và hoàn tiền ngay, chuyển Plus tháng sang Pro lifetime.
-
-Các lượt kiểm thử này chủ yếu qua công cụ API, không phải bằng chứng giao diện
-quản lý gói trong Notopia đã hoàn chỉnh. Một số trường hợp đổi gói hoặc sự cố
-vẫn cần kiểm tra thêm. Hoàn tiền phụ thuộc điều kiện, không phải mọi lần hủy đều hoàn tiền.
-
-## Slide 15 — Keep Control of Workspace Access
+## Slide 07 — Workspace Billing
 
 ### On-screen content
 
-**A shared workspace still needs clear boundaries.**
+**A subscription belongs to a workspace**
 
-- Choose who can view or edit notes.
-- AI assistance follows the user's workspace access.
-- Editing with AI requires permission to edit.
-- A paid plan does not grant access to someone else's notes.
+- Free, Plus, and Pro tiers
+- Workspace owners manage billing; the payer must be an owner
+- Stripe-hosted Checkout and Customer Portal
+- Billing service owns subscriptions, prices, and entitlements
+
+**Flow:** Workspace owner → Billing API → Stripe → Webhook → Subscription state
+
+**Payment integration: sandbox only**
 
 ### Visual / capture later
 
-A workspace member/role view, or a clear permission message.
+A short flow diagram; optionally add a Stripe sandbox Checkout capture.
 
-### Speaker notes — Vietnamese
+<!--
+- Một workspace có một payer; owner quản lý billing.
+- Stripe test mode, không nhận thanh toán thương mại thật.
+- Checkout/Portal do Stripe host ≠ đã hoàn tất UI billing trong app.
+-->
 
-Phân quyền đã có từ trước. Khi thêm AI và gói trả phí, nhóm giữ nguyên nguyên tắc:
-chỉ làm việc với nội dung mà người dùng được phép truy cập.
-
-Có gói cao hơn không có nghĩa xem được ghi chú của người khác. AI cũng không phải
-đường đi vòng để sửa tài liệu không có quyền. Chỉ cần nói nguyên tắc này,
-không cần trình bày token, middleware hay cơ chế kiểm tra từng bước.
-
-## Slide 16 — A Clearer Everyday Experience
+## Slide 08 — Plan Features and Limits
 
 ### On-screen content
 
-- Clearer messages when something goes wrong.
-- Retry options when loading fails.
-- More useful feedback for unavailable content or AI errors.
-- Automatic version creation on supported plans.
+**Default catalog — configurable by administrators**
 
-**Help users understand what happened and what to do next.**
+| Capability / limit | Free | Plus | Pro |
+| --- | --- | --- | --- |
+| Workspace members | 3 | 10 | Unlimited |
+| Workspace graph | No | Yes | Yes |
+| Note graph depth | 5 | Unlimited | Unlimited |
+| Automatic revision commits | No | ≥ 5 min interval | ≥ 1 min interval |
+| Revision retention | 7 days | 30 days | Unlimited |
+| Trash retention | 7 days | 30 days | 90 days |
+| AI credits / calendar month | 0 | 200 | 2,000 |
 
-### Visual / capture later
+Latest revision is retained even when older revisions expire.
 
-One actual error/retry state with a clear next action. Avoid technical logs.
+<!--
+- Theo billing design §3 và DefaultPlans trong source.
+- Giá trị mặc định, không phải số cố định trên frontend.
+- Auto-commit: khoảng cách tối thiểu, không đảm bảo đúng mỗi 5/1 phút.
+- Catalog có published_notes nhưng publish chưa triển khai; không quảng bá.
+-->
 
-### Speaker notes — Vietnamese
-
-Ngoài tính năng lớn, nhóm cải thiện các tình huống dùng hằng ngày. Khi không tải
-được dữ liệu hoặc AI gặp lỗi, ứng dụng có thông báo và hướng thử lại rõ hơn.
-
-Mục tiêu là người dùng biết chuyện gì xảy ra và có thể làm gì tiếp theo.
-Đây là các cải thiện đã triển khai, chưa có khảo sát để khẳng định mức độ hài lòng
-hay một tỷ lệ giảm lỗi cụ thể.
-
-## Slide 17 — Current Progress
+## Slide 09 — Subscription Options
 
 ### On-screen content
 
-| Area | Progress |
+**Default sandbox prices · VND**
+
+| Plan | Monthly | Yearly | Lifetime |
+| --- | --- | --- | --- |
+| Free | 0 | — | — |
+| Plus | 49,000 | 470,400 | — |
+| Pro | 99,000 | 950,400 | 2,490,000* |
+
+- Yearly defaults are approximately 20% below twelve monthly payments
+- Prices are administrator-configurable
+- Existing recurring subscriptions retain their price when catalog prices change
+
+*Lifetime amount is a design placeholder, not a commercial offer.*
+
+<!--
+- Giá theo spec và seed; không coi là giá đang bán.
+- Tháng/năm: recurring subscription; lifetime: thanh toán một lần.
+- Giá trên môi trường development cần đối chiếu catalog trước demo.
+-->
+
+## Slide 10 — Entitlement Enforcement Across Services
+
+### On-screen content
+
+**Authorization and subscription capabilities are separate checks**
+
+| Service | Examples of enforced rules |
 | --- | --- |
-| Collaborative notes | Existing foundation |
-| AI assistant and editing | Implemented; full user-flow validation still needed |
-| Subscription support | Selected test payments completed; in-app management unfinished |
-| Everyday usability | Error handling and version-management improvements implemented |
-| Online deployment | Preparation in progress; not yet verified live |
+| Note | Member growth, workspace graph, note graph depth, trash retention |
+| Document | Auto-commit interval and revision retention |
+| AI | Workspace AI allowance and monthly credits |
 
-### Speaker notes — Vietnamese
+- Billing resolves the plan's features and limits
+- Services query Billing through gRPC
+- Workspace permissions still apply to every protected operation
 
-Bảng này giúp thầy/cô thấy sản phẩm đang ở đâu mà không phải đọc danh sách lỗi kỹ thuật.
-AI đã có giao diện và xử lý, nhưng cần kiểm tra đầy đủ với model thật và cộng tác.
-Payment có các kết quả thử nghiệm được ghi nhận, chưa phải mọi kịch bản.
+### Visual / capture later
 
-Nhóm cũng đang chuẩn bị đưa hệ thống lên môi trường triển khai, nhưng chưa xác minh
-live nên không nói ứng dụng đã sẵn sàng phục vụ người dùng thực tế ở quy mô lớn.
+Billing in the center, linked to Note, Document, and AI.
 
-## Slide 18 — What We Will Improve Next
+<!--
+- Có quyền sửa note ≠ được dùng mọi tính năng trả phí.
+- Kiểm tra entitlement qua gRPC, không cache tại service.
+- Vượt member limit sau downgrade: chặn tăng thêm, vẫn cho giảm/quản lý.
+- Không khẳng định Billing lỗi thì toàn bộ ứng dụng dừng.
+-->
 
-### On-screen content
-
-1. Complete in-app plan and subscription management.
-2. Test complete AI and payment journeys.
-3. Refine editing and version-history experiences.
-4. Prepare and validate online deployment.
-5. Develop note and workspace publishing.
-
-**Priority: finish the core experience before adding more features.**
-
-### Speaker notes — Vietnamese
-
-Ưu tiên trước mắt là người dùng đi hết một luồng thuận tiện và đáng tin cậy:
-dùng AI, review nội dung, quản lý gói và thanh toán. Song song là kiểm tra an toàn
-và chuẩn bị triển khai.
-
-Publish ghi chú hoặc workspace hiện vẫn là hướng phát triển, không phải tính năng
-đã hoàn chỉnh. Những giới hạn vận hành chi tiết giữ trong tài liệu kỹ thuật để
-trả lời khi cần, không đưa thành phần chính của bài giới thiệu.
-
-## Slide 19 — What This Means for Users
+## Slide 11 — Making Billing State More Reliable
 
 ### On-screen content
 
-**One workspace. More ways to work with your knowledge.**
+- **Transactional outbox:** persist business changes and events in one DB transaction
+- **Asynchronous actions:** provider cancellation and refunds follow internal events
+- **Idempotency:** guard repeated provider requests and webhook processing
+- **Reconciliation:** retry pending work and resynchronize provider state
+- **Domain model:** explicit money, payment, subscription, and refund rules
 
-- **Find:** locate useful notes with assistant support.
-- **Understand:** get summaries and ask follow-up questions.
-- **Improve:** review AI suggestions while staying in control.
-- **Collaborate:** keep working with your team.
-- **Choose:** match workspace capabilities to usage needs.
+**Goal:** handle retries and partial failures without relying on a single request.
 
-### Speaker notes — Vietnamese
+<!--
+- Cập nhật kỳ 24/11: outbox, immutable value objects, typed feature/limit.
+- DB + outbox cùng transaction; Stripe vẫn là hệ thống bên ngoài.
+- Không gọi đây là exactly-once hoặc transaction xuyên toàn hệ thống.
+- Guard checkout trùng đã có code/test; UAT chưa hoàn tất.
+-->
 
-Tóm lại, Notopia không chỉ thêm một chatbot hay một mục thanh toán.
-Nhóm đang mở rộng hành trình sử dụng: từ lưu và cộng tác trên ghi chú đến
-tìm lại, hiểu và cải thiện nội dung với AI.
-
-Người dùng vẫn kiểm soát thay đổi, còn workspace có thể chọn gói phù hợp nhu cầu.
-Đây là giá trị sản phẩm hướng tới; nhóm sẽ tiếp tục hoàn thiện và kiểm chứng
-trải nghiệm trước khi xem là một sản phẩm sẵn sàng triển khai thực tế.
-
-## Slide 20 — Questions & Discussion
+## Slide 12 — Payment Testing: Results and Gaps
 
 ### On-screen content
 
-**Thank you**
+**Recorded manual tests · Scalar + Stripe sandbox**
 
-Questions & Discussion
+| Recorded expected outcomes | Still incomplete |
+| --- | --- |
+| Catalog and Free entitlements | Duplicate checkout |
+| Plus monthly purchase | Authorization scenarios |
+| Immediate cancellation and refund | Interrupted webhook recovery |
+| Plus monthly → Pro lifetime | Full recurring/yearly and plan-change coverage |
 
-**Notopia**  
-Organize ideas. Work together. Get help with your notes.
+These are selected API-level results, not complete billing UI or production validation.
 
-### Speaker notes — Vietnamese
+<!--
+- Dựa báo cáo 24/11 và UAT đã ghi nhận; không phải vừa chạy lại.
+- Không nói “thanh toán đã test đầy đủ”.
+- Log nhạy cảm: cần xử lý, thu hồi session/token liên quan; chưa xác nhận đã xong.
+- Không chụp log, token hoặc dữ liệu khách hàng để minh họa.
+-->
 
-Nhóm xin cảm ơn thầy/cô và các bạn đã theo dõi. Nhóm sẵn sàng trao đổi thêm
-về các tính năng, tình huống sử dụng hoặc hướng phát triển tiếp theo.
+## Slide 13 — AI Assistant Integrated with Notes
+
+### On-screen content
+
+**Workspace assistant**
+
+- Search and read accessible notes
+- Summarize selected course or project material
+- Attach note references to a conversation
+- Request changes to one existing target note per editing task
+
+**Inline AI:** work with selected content inside the BlockNote editor.
+
+**Integration:** AI SDK streaming + Note / Authorization / Billing + Meilisearch.
+
+### Visual / capture later
+
+Assistant with an attached note and visible tool activity; optional inline AI inset.
+
+<!--
+- UI đã báo cáo đầu tháng 10; backend tích hợp báo cáo đầu tháng 11.
+- API key phía server, không đưa key vào browser.
+- Search đọc nội dung đã Commit; không phải toàn bộ nội dung live chưa commit.
+- Prompt ví dụ: “Tóm tắt ghi chú tuần 5 thành các ý ôn tập.”
+-->
+
+## Slide 14 — AI Changes Require Review
+
+### On-screen content
+
+**Request → Tool activity → Proposed edit → Accept / Discard**
+
+- Editing uses the browser's authorized collaborative document
+- **Accept:** merge the proposed change
+- **Discard:** reject the proposal without restoring an old whole-document snapshot
+- **Commit:** a separate revision action
+
+Current scope: one existing target note per task, not autonomous workspace management.
+
+### Visual / capture later
+
+An AI edit proposal with Accept / Discard controls.
+
+<!--
+- Demo trên note mẫu: yêu cầu sửa một đoạn, kiểm tra rồi Accept/Discard.
+- Không nói Discard hoàn tác mọi sửa đổi của cộng tác viên.
+- Accept ≠ Commit; auto-commit phụ thuộc plan.
+- Rehearse trước; không coi có source là demo đã chạy thành công.
+-->
+
+## Slide 15 — AI Quota and Guardrails
+
+### On-screen content
+
+- Verify workspace access and note permissions
+- Apply plan allowance and UTC calendar-month credit limits
+- Charge one credit per started generation/task, including its continuations
+- Bound tool execution with request budgets and deadlines
+- Apply throttling and concurrency controls
+
+**Credits are task-level usage units, not provider tokens or Stripe billing cycles.**
+
+<!--
+- Liên hệ góp ý cô về kiểm soát chi phí và spam.
+- Hiện thực dùng credit/task + budget; không gọi là quota token chính xác.
+- Tool kiểm tra lại quyền; không tin workspace ID do model đưa.
+- Provider cost khác credit; Free mặc định 0, Plus 200, Pro 2.000.
+- Tiếp tục task không tính thành credit mới; lỗi trước khi bắt đầu có thể hoàn credit.
+-->
+
+## Slide 16 — Collaboration, Commit, and Retention
+
+### On-screen content
+
+**Live editing → Commit revision → Event → Search index / graph metadata**
+
+- Real-time editing and persistence are separate from revision Commit
+- Paid plans enable automatic revision commits
+- Revision sweeper removes expired history while retaining the latest revision
+- Collaboration fixes wait for queued saves and preserve peer modification state
+
+**Uncommitted edits are not yet reflected in search; indexing is asynchronous.**
+
+<!--
+- Giải thích Commit vì liên quan search và AI, không chỉ thuật ngữ kỹ thuật.
+- Sweeper tránh lịch sử tăng mãi khi auto-commit.
+- Không nói chưa Commit thì nội dung live chưa được lưu.
+- Document hiện giữ một replica: giới hạn phân phối business event, không phải Yjs.
+-->
+
+## Slide 17 — Kubernetes and GitOps
+
+### On-screen content
+
+- Shared Helm library and per-service charts
+- Explicit migration and mandatory seed commands
+- Readiness checks for service dependencies
+- Flux-managed homelab configuration
+- CI chart checks, release automation, and development releases
+
+**Delivery path:** Source → CI / release → Images and charts → Flux → Kubernetes
+
+### Visual / capture later
+
+A compact deployment flow, not the full manifest tree.
+
+<!--
+- Tiếp nối góp ý cô về container, pnpm catalog, binary/migration và Helm.
+- Migration, seed bắt buộc, fixtures demo là các bước khác nhau.
+- Mô tả cấu trúc GitOps; không suy từ manifest ra mọi gate live đã được xác minh.
+- Không dùng tên .sops.yaml làm bằng chứng secrets đã mã hóa.
+-->
+
+## Slide 18 — Development Environment
+
+### On-screen content
+
+**Deployed for development and project demonstration**
+
+[notopia.kevinnitro.id.vn](https://notopia.kevinnitro.id.vn/)
+
+- Homelab / Kubernetes development environment
+- Integration and demonstration target for the project
+- Monitoring through the Notopia Grafana folder
+
+**Not a production deployment**
+
+### Visual / capture later
+
+Application running at the development URL; show no account credentials.
+Optional QR code when the actual deck is updated.
+
+<!--
+- Trạng thái mới theo review: development đã triển khai.
+- Email 24/11 là mốc lịch sử “đang chuẩn bị”, không phải trạng thái hiện tại.
+- Không cam kết uptime, tải, bảo mật hoặc mọi luồng đã chạy end-to-end.
+- Kiểm tra đăng nhập và kịch bản demo trước buổi báo cáo.
+-->
+
+## Slide 19 — Observability: Service Health
+
+### On-screen content
+
+**Notopia · Service Health**
+
+- Kubernetes: available vs. desired replicas, container restarts
+- Resources: CPU usage and memory working set
+- HTTP / gRPC: observed request rate, error ratio, p95 duration
+- Search worker: Kafka consumer span rate, error ratio, p95 duration
+
+**Use:** identify a service with workload or request-processing problems.
+
+### Visual / capture later
+
+Service Health dashboard from the
+[Notopia Grafana folder](https://grafana.kevinnitro.id.vn/dashboards/f/notopia/?orgId=1).
+Select a relevant service and time range with actual traffic.
+
+<!--
+- Dashboard 1: workload, tài nguyên, server span và consumer span.
+- Request metrics từ span; phụ thuộc instrumentation/sampling.
+- Consumer span rate không phải số message/giây hoặc consumer lag.
+- Không có dữ liệu ≠ không có lỗi; p95 không phải benchmark đã xác nhận.
+-->
+
+## Slide 20 — Observability: Logs & Traces
+
+### On-screen content
+
+**Notopia · Logs & Traces**
+
+- Log events and error events per minute
+- Application logs with service, severity, and text filters
+- Recent traces and slow or failed traces
+- Correlate logs and traces when a trace ID is available
+
+**Use:** investigate a failure from service-level symptoms to a request's execution.
+
+### Visual / capture later
+
+Logs & Traces dashboard, with a safe example trace and matching log entries.
+Redact authorization headers, tokens, request bodies, and private note content.
+
+<!--
+- Dashboard 2: Loki cho logs, Tempo cho traces.
+- Web stdout và OTLP tách riêng để tránh cộng dữ liệu có thể trùng.
+- Log có trace ID mới liên kết được; startup/stdout có thể không có.
+- Chọn ví dụ đã làm sạch; không tạo lỗi trên dữ liệu thật để chụp.
+-->
+
+## Slide 21 — Supporting Engineering Work
+
+### On-screen content
+
+| Area | Selected improvements |
+| --- | --- |
+| API contracts | Separate creation request schemas from read-only response fields |
+| Build and tooling | Environment-specific mise locks, updated code generation, type-aware lint |
+| Telemetry | Align Go and Node OpenTelemetry dependencies |
+| Documentation | Service-oriented docs, generated gRPC reference, pull-request previews |
+
+**Learning outcome:** maintain consistency across services, contracts, and deployment.
+
+<!--
+- Chọn điểm tiêu biểu từ email, không đọc danh sách dependency.
+- Schema request/response là sửa contract; không phải nâng OpenAPI 3.1.2.
+- Công cụ và tài liệu hỗ trợ maintainability; không tự suy thành giảm lỗi định lượng.
+-->
+
+## Slide 22 — Current Status
+
+### On-screen content
+
+| Area | Status |
+| --- | --- |
+| Core collaboration | Existing SE121 foundation; persistence and retention improvements added |
+| Billing | Service and enforcement implemented; selected sandbox API UAT recorded |
+| AI | Assistant, inline integration, tools, review flow, and usage control implemented |
+| Deployment | Development environment deployed; not production |
+| Monitoring | Service Health and Logs & Traces dashboard definitions available |
+| Remaining work | Broader UAT, billing UI completion, further AI tools, production hardening |
+
+<!--
+- Phân biệt: đã hiện thực / đã test một phần / trạng thái triển khai.
+- Development deployed theo cập nhật người dùng; phiên soạn nội dung không test live.
+- UI billing chưa được xác nhận hoàn thiện; không suy từ Stripe-hosted pages.
+- Publish workspace vẫn là thiết kế; không liệt kê như tính năng đã có.
+-->
+
+## Slide 23 — Next Implementation Steps
+
+### On-screen content
+
+**Features**
+
+1. Add a word counter to the note editor
+2. Expand AI tools, including workspace-management actions
+3. Require explicit user approval before AI applies workspace changes
+
+**Completion and validation**
+
+- Complete workspace billing UI and broader sandbox UAT
+- Verify development deployment flows, upgrades, and recovery
+- Address sensitive logging and continue security hardening
+
+### Visual / capture later
+
+A simple two-column list: feature work / validation work.
+
+<!--
+- Theo review: word counter và mở rộng AI tools là ưu tiên mới.
+- Workspace tool: preview hành động → người dùng đồng ý → kiểm tra quyền → thực thi.
+- Đây là kế hoạch, chưa có autonomous workspace management.
+- UAT ưu tiên: checkout trùng, phân quyền, gián đoạn webhook.
+- Nâng dependency/ESM/history demo: đánh giá riêng, không chiếm phần kế hoạch chính.
+-->
+
+## Slide 24 — Thank You
+
+### On-screen content
+
+**Thank You**
+
+Notopia · Đồ án 2 · SE122.R11
+
+Trần Nguyễn Thái Bình · Nguyễn Thái Gia Nguyễn
+
+[Development environment](https://notopia.kevinnitro.id.vn/)
+
+<!--
+- Cảm ơn cô đã theo dõi và góp ý trong quá trình thực hiện.
+- Dừng tại lời cảm ơn; không thêm slide Questions.
+-->
 
 ## Presenter preparation — not additional slides
 
-### What was removed from the main story?
+### Evidence and status boundaries
 
-The previous draft spent too much time on implementation. These topics remain in
-the evidence brief for questions, but do not need their own product-presentation slides:
-
-- Service architecture, gRPC, and individual databases.
-- Outbox, idempotency, webhooks, and payment reconciliation internals.
-- CRDT synchronization, document sweepers, and revision-cleanup internals.
-- AI continuation tokens, tool execution, and request budgets.
-- OpenAPI, code generation, linting, and dependency/tooling updates.
-- Helm, Flux, secret formats, replica counts, and cross-pod event delivery.
-- Commit hashes and the detailed testing-evidence methodology.
-
-Translate technical work into its user-facing effect where useful:
-
-| Instead of saying… | Say… |
-| --- | --- |
-| Entitlement enforcement across services | Workspace features depend on the selected plan |
-| Committed-content retrieval | AI searches confirmed note versions |
-| Fork-based suggestion merging | Review changes before accepting or discarding |
-| Typed API errors and error boundaries | Clearer error messages and retry options |
-| Kubernetes/GitOps artifacts prepared | Preparing the application for online deployment |
-
-### Keep these boundaries accurate
-
-- October 2 is a development reporting cutoff, not a verified term-start date.
-- AI output needs review; do not claim guaranteed correctness or measured time savings.
-- Each assistant editing task targets one existing note; do not claim autonomous
-  multi-note creation/editing or completed publishing.
-- Accepting a suggestion and committing a note version are different actions.
-  Search/assistant retrieval can lag the live editor.
-- Payments are sandbox tests, not commercial payments. Recorded API checks do not
-  prove a complete in-app billing experience or every subscription scenario.
-- No exact price, allowance, retention duration, or plan-feature assignment should
-  be added without checking the current configuration.
-- Deployment is unverified and homelab releases are suspended. Secret drafts and
-  other operational/security prerequisites still need work.
-- Sensitive logging and affected session/token remediation need verification.
-  Do not display logs, credentials, or private data.
-
-### Short answers for likely questions
-
-**“Can AI change notes without my approval?”**  
-The presented editing flow asks the user to review suggestions and choose Accept
-or Discard. It does not present AI as an autonomous workspace-wide editor.
-
-**“Why does the assistant not see the sentence I just typed?”**  
-Assistant search uses confirmed note versions. Commit the updated note and allow
-time for search to update. Editing an opened target uses its synchronized editor state.
-
-**“Can we pay for a plan now?”**  
-The payment integration is in test mode. Selected scenarios have recorded test
-results; the full in-app subscription experience is still being completed.
-
-**“Is it deployed and ready for our team to use online?”**  
-Deployment preparation exists, but live operation has not yet been verified.
-Do not offer a public deployment as available unless that status changes.
+- **Current deployment:** review explicitly updates the status to development deployed.
+  Do not reuse the November 24 “not yet deployed” sentence as the current status.
+  No live application or cluster verification was performed while revising this file.
+- **Local checkout:** `notopia/` remains at `aaf1d819`; its homelab guidance describes
+  an older deferred/suspended state. Do not alter or deploy it as part of slide work.
+- **Dashboards:** missing from that local snapshot; both definitions were inspected
+  read-only on GitHub `main`. Capturing actual data still requires the user's Grafana session.
+- **Secrets:** the November email mentions encrypted manifests, but the local snapshot
+  contains plaintext review drafts. Avoid an encryption/readiness claim without current evidence.
+- **Billing matrix/prices:** defaults from design §3, checked against local domain defaults
+  and price seed. Deployed administrator-edited values may differ.
+- **AI allowance:** the design's “future AI service” wording is historical; the service is
+  now implemented. Current quota unit is credit/task, not a measured provider-token quota.
+- **Publishing:** `published_notes` exists in the catalog, but publishing is not implemented.
+  Exclude it from the implemented-feature matrix.
+- **Verification:** historical sandbox results are selected manual API tests, not a fresh
+  run, complete UI coverage, or proof of production readiness.
+- **Demo:** rehearse assistant generation, Accept/Discard, Commit, and eventual search
+  indexing on non-sensitive sample data.
 
 ### Capture checklist
 
-1. Workspace overview with a small set of sample project notes.
-2. Assistant finding a relevant note.
-3. A summary beside its source note.
-4. A pending editing suggestion with Accept / Discard.
-5. An inline editor AI interaction.
-6. The accepted result and separate Commit control.
-7. Stripe sandbox Checkout, with identifiers redacted.
-8. Workspace member permissions or a permission message.
-9. A helpful error/retry screen.
+1. Existing workspace, note tree, collaborative editor.
+2. Optional Stripe sandbox Checkout; no customer/payment secrets.
+3. Assistant with attached note and visible tool activity.
+4. Proposed AI edit with Accept / Discard.
+5. Optional inline AI selection.
+6. Development environment at the supplied URL.
+7. Service Health: a useful time window with observed traffic.
+8. Logs & Traces: sanitized example with a trace ID if available.
 
-Reuse screenshots across related slides if that makes the story clearer.
-Do not fabricate completed product screens. No infrastructure dashboards or raw
-API responses are necessary for this audience.
+### Sources
 
-### References for preparation
-
-- [Detailed evidence and claim checks](presentation-content.md)
-- [Previous presentation](se121-slide/slides.md)
-- [Recorded November report](notopia/docs/src/reports/2026-11-24.md)
-- [Detailed validation scope](notopia/docs/src/reports/2026-11-24-detail.md)
+- [User review](review-content.md) and [teacher email thread](email.md)
+- [SE121 entry](se121-slide/slides.md) and [technology recap](se121-slide/pages/technology.md)
+- [Existing technology gallery](components/TechstackGallery.vue)
+- [Billing design — plans, features, limits](notopia/docs/superpowers/specs/2026-10-11-billing-03-billing-service-design.md#3-plans-features-limits)
+- [Implemented plan defaults](notopia/internal/billing/domain/plan.go)
+- [Default sandbox prices](notopia/internal/billing/seed/seed.go)
 - [Billing overview](notopia/docs/src/services/billing/index.md)
 - [AI overview](notopia/docs/src/services/ai/index.md)
+- [Document overview](notopia/docs/src/services/document/index.md)
+- [November 24 report](notopia/docs/src/reports/2026-11-24.md)
+- [November 24 detailed report](notopia/docs/src/reports/2026-11-24-detail.md)
+- [Document replica limitation](notopia/docs/src/developer/limitations/document-replica-events.md)
+- [Service Health dashboard source — GitHub main](https://github.com/notopia-uit/notopia/blob/main/deploy/k8s/clusters/homelab/grafana/dashboard/service-health.yaml)
+- [Logs & Traces dashboard source — GitHub main](https://github.com/notopia-uit/notopia/blob/main/deploy/k8s/clusters/homelab/grafana/dashboard/logs-and-traces.yaml)
+- [Development application](https://notopia.kevinnitro.id.vn/)
+- [Notopia Grafana folder](https://grafana.kevinnitro.id.vn/dashboards/f/notopia/?orgId=1)
+- [Earlier research brief](presentation-content.md) — historical evidence; use the review's updated deployment status.
