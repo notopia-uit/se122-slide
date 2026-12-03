@@ -1,16 +1,16 @@
 ---
 theme: academic
-title: Notopia — Development Progress
+title: Notopia — Đồ án 2
 info: |
-  From collaborative notes to an AI-assisted knowledge workspace.
-  Development progress · October 2–November 30, 2026.
+  Đồ án 2 · SE122.R11 · Supervisor: Trần Thị Hồng Yến.
+  Collaborative notes, subscriptions, AI, and development deployment.
 layout: default
 class: notopia-cover
 transition: fade
 colorSchema: light
 aspectRatio: 16/9
 canvasWidth: 1100
-duration: 25min
+duration: 30min
 drawings:
   persist: false
 fonts:
@@ -22,65 +22,59 @@ themeConfig:
 exportFilename: notopia-slide
 ---
 
-<div class="eyebrow">DEVELOPMENT REPORT · OCTOBER–NOVEMBER 2026</div>
+<div class="eyebrow">ĐỒ ÁN 2 · SE122.R11</div>
 
 # Notopia<span class="title-dot">.</span>
 
-<div class="cover-subtitle">From collaborative notes<br>to an AI-assisted knowledge workspace.</div>
+<div class="cover-subtitle">Collaborative note-taking<br>Development progress</div>
 
-<div class="cover-tags"><span>Collaborate</span><span>Connect</span><span>Assist</span></div>
+<div class="cover-tags"><span>Subscriptions</span><span>AI integration</span><span>Development deployment</span></div>
 
-<div class="cover-meta">October 2–November 30, 2026<span>Course / Team / Presenters — add your details</span></div>
+<div class="cover-meta">Trần Nguyễn Thái Bình · 23520161 &nbsp; / &nbsp; Nguyễn Thái Gia Nguyễn · 23521049<span>Supervisor: Trần Thị Hồng Yến</span></div>
 
 <!--
-Notopia là ứng dụng ghi chú hỗ trợ cộng tác thời gian thực và quản lý tri thức
-thông qua liên kết giữa các ghi chú. Lần này nhóm tập trung vào những thay đổi từ
-ngày 2 tháng 10 đến cuối tháng 11: hệ thống gói dịch vụ, AI và chuẩn bị Kubernetes.
-Đây là mốc theo lịch sử phát triển, không khẳng định là ngày bắt đầu học kỳ.
-Trước khi trình bày, thay thông tin course/team/presenters ở trang này.
+- Giới thiệu ngắn nhóm, đề tài.
+- Tiếp nối Notopia từ SE121.
+- Trọng tâm kỳ này: Billing, AI, triển khai và giám sát.
 -->
 
 ---
 
-<div class="eyebrow">THE STORY</div>
+<div class="eyebrow">OVERVIEW</div>
 
-# What changed this term?
+# Presentation Overview
 
 <div class="agenda-grid">
-  <div><b>01</b><h3>The foundation</h3><p>Existing capabilities and new goals</p></div>
-  <div><b>02</b><h3>Subscription-aware</h3><p>Billing, entitlements, and reliability</p></div>
-  <div><b>03</b><h3>AI-assisted</h3><p>Committed knowledge and reviewed editing</p></div>
-  <div><b>04</b><h3>Operational progress</h3><p>Engineering, deployment, and evidence</p></div>
+  <div><b>01</b><h3>Foundation & technologies</h3><p>SE121 recap and Đồ án 2 objectives</p></div>
+  <div><b>02</b><h3>Workspace subscriptions</h3><p>Billing UI, entitlements, and validation</p></div>
+  <div><b>03</b><h3>AI with notes</h3><p>Assistant, reviewed edits, and Commit</p></div>
+  <div><b>04</b><h3>Deployment & learning</h3><p>Kubernetes, observability, and next steps</p></div>
 </div>
 
-<div class="takeaway">New capabilities, integrated with the system we already built.</div>
+<div class="takeaway">Extend the existing project; explain what we implemented and learned.</div>
 
 <!--
-Nhóm nhắc lại ngắn gọn nền tảng, sau đó đi vào billing và AI.
-Phần cuối trình bày các thay đổi kỹ thuật, triển khai và các bước tiếp theo.
-Xuyên suốt bài, nhóm phân biệt mã nguồn đã có với kết quả kiểm chứng thực tế.
+- Nhắc nền tảng cũ, không trình bày lại toàn bộ.
+- Tính năng đi kèm cách triển khai và kết quả kiểm thử.
+- Phần cuối: triển khai development, giám sát và kế hoạch tiếp theo.
 -->
 
 ---
-src: ./pages/progress-foundation.md
+src: ./pages/da2-foundation.md
 ---
 
 ---
-src: ./pages/progress-billing.md
+src: ./pages/da2-billing.md
 ---
 
 ---
-src: ./pages/progress-ai.md
+src: ./pages/da2-ai.md
 ---
 
 ---
-src: ./pages/progress-engineering.md
+src: ./pages/da2-operations.md
 ---
 
 ---
-src: ./pages/progress-closing.md
----
-
----
-src: ./pages/progress-appendix.md
+src: ./pages/da2-closing.md
 ---

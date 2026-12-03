@@ -163,3 +163,78 @@
 .capture-frame.has-image { border-style: solid; background: #f0edf4; display: flex; flex-direction: column; justify-content: center; min-height: 300px; }
 .capture-frame img { display: block; width: 100%; height: 265px; object-fit: contain; }
 .capture-frame figcaption { padding: 9px 12px; font-size: 12px; color: var(--np-muted); text-align: center; }
+
+/* Đồ án 2: technology introductions and replaceable recorded demonstrations. */
+.slidev-layout.compact-slide table { font-size: 18px; line-height: 1.35; }
+.slidev-layout.compact-slide td, .slidev-layout.compact-slide th { padding: 10px 12px; }
+.slidev-layout.compact-slide .takeaway { margin-top: 20px; }
+.technology-overview { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.technology-tile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; border: 1px solid var(--np-line); border-radius: 10px; padding: 16px 8px; background: #fffdfa; }
+.technology-tile img { height: 39px; width: 47px; object-fit: contain; }
+.technology-tile b { font-size: 17px; }
+.technology-tile span { font-size: 11px; color: var(--np-muted); }
+.technology-new { display: flex; align-items: center; justify-content: space-between; background: #eeebf6; padding: 15px 20px; border-radius: 9px; margin-top: 20px; }
+.technology-new span { font-size: 10px; letter-spacing: 1.5px; color: var(--np-accent); font-weight: 700; }
+.technology-new b { font-size: 16px; }
+.compact-flow { display: flex; align-items: center; justify-content: center; gap: 17px; margin: 22px 0; }
+.compact-flow span { border: 1px solid #d1c6eb; background: #eeebf6; padding: 12px 18px; border-radius: 8px; font-size: 18px; font-weight: 600; }
+.compact-flow > b { color: var(--np-accent); }
+.three-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.three-cards .content-card { padding: 23px 20px; }
+.small-cards .content-card { padding: 16px 18px; }
+.small-cards h3 { font-size: 18px; }
+.small-cards p { font-size: 16px; }
+.entitlement-hub { display: flex; flex-direction: column; gap: 6px; align-items: center; padding: 20px; margin: 20px 0; background: #26223c; color: white; border-radius: 10px; }
+.entitlement-hub b { font-size: 26px; }
+.entitlement-hub span { color: #d7d0e8; font-size: 16px; }
+.pricing-notes { font-size: 18px; margin-top: 22px; }
+.pricing-notes li { margin-bottom: 8px; }
+.demo-split { grid-template-columns: .87fr 1.3fr; gap: 28px; }
+.demo-split li { font-size: 19px; margin-bottom: 17px; }
+.demo-frame { margin: 0; border: 1px solid #cfc5e0; border-radius: 12px; overflow: hidden; background: #eeebf6; }
+.demo-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 278px; text-align: center; padding: 23px; background: radial-gradient(ellipse at top right, #dcd2f0, transparent 70%), #eeebf6; }
+.demo-play { display: grid; place-items: center; height: 48px; width: 48px; padding-left: 3px; border-radius: 50%; border: 1px solid #b9abd5; color: var(--np-accent); font-size: 19px; margin-bottom: 18px; }
+.demo-placeholder strong { font-size: 25px; }
+.demo-placeholder p { font-size: 12px; color: var(--np-muted); margin-top: 12px; max-width: 310px; }
+.demo-frame figcaption { padding: 9px 12px; text-align: center; color: var(--np-muted); font-size: 12px; border-top: 1px solid #d7cee4; }
+.demo-frame video, .demo-poster { display: block; width: 100%; height: 278px; object-fit: contain; background: #eeebf6; }
+.paired-demos { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.paired-demos .demo-placeholder { min-height: 214px; padding: 18px; }
+.paired-demos .demo-placeholder strong { font-size: 22px; }
+.paired-demos video, .paired-demos .demo-poster { height: 214px; }
+.paired-demos > div > p { font-size: 16px; margin-top: 12px; color: var(--np-muted); }
+.paired-demos .demo-play { height: 38px; width: 38px; font-size: 15px; margin-bottom: 12px; }
+.dashboard-split { grid-template-columns: .8fr 1.3fr; gap: 28px; }
+.dashboard-split li { font-size: 18px; margin-bottom: 15px; }
+.dashboard-split .capture-frame { min-height: 330px; }
+.dashboard-split .capture-body { min-height: 295px; }
+.dashboard-split .capture-frame img { height: 295px; }
+.next-card { min-height: 280px; }
+.next-card li { font-size: 17px; line-height: 1.4; margin-bottom: 12px; }
+.slidev-layout .delivery-flow { gap: 8px; }
+.slidev-layout .delivery-flow span { font-size: 16px; padding: 15px 16px; white-space: nowrap; }
+.lifecycle-slide .flow-lane { padding: 18px 24px; margin-bottom: 18px; }
+
+/* Final media: give the recordings priority over supporting text. */
+.demo-split { grid-template-columns: 210px 1fr; gap: 24px; }
+.demo-split li, .demo-split .step-list p { font-size: 16px; }
+.demo-split li { margin-bottom: 13px; line-height: 1.5; }
+.demo-split .step-list > div { gap: 10px; }
+.demo-split .source-note { font-size: 12px; }
+.demo-frame video, .demo-poster { height: 320px; background: #fff; }
+.demo-slide .takeaway, .demo-slide .warning-bar { margin-top: 16px; font-size: 16px; }
+.paired-demos video, .paired-demos .demo-poster { height: 260px; }
+.capture-frame.has-image { border: 1px solid var(--np-line); background: #fff; }
+.dashboard-split { grid-template-columns: 235px 1fr; gap: 24px; }
+.dashboard-split li { font-size: 16px; margin-bottom: 13px; }
+.dashboard-split .capture-frame img { height: 340px; }
+.tech-logo { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; }
+.tech-logo img { width: 28px; height: 28px; object-fit: contain; }
+.tech-logo img[src*="ai-sdk"] { width: 54px; }
+.technology-new .tech-logo span { font-size: 13px; letter-spacing: 0; color: var(--np-ink); }
+.heading-logo { position: absolute; top: 53px; right: 62px; }
+.heading-logo .tech-logo { color: var(--np-muted); font-size: 12px; }
+.heading-logo img { height: 26px; }
+.ai-ui-stack { display: flex; align-items: center; gap: 22px; margin: 20px 0; padding: 13px 17px; border: 1px solid var(--np-line); border-radius: 9px; background: #fffdfa; }
+.ai-ui-stack > span { font-size: 15px; color: var(--np-muted); }
+.operations-logos { display: flex; justify-content: space-between; margin-top: 22px; padding: 16px 12px; border-top: 1px solid var(--np-line); }

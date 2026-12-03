@@ -2,10 +2,10 @@
 
 - **Course:** Đồ án 2 · SE122.R11.
 - **Audience:** cô Yến; project progress, implementation choices, and learning outcomes.
-- **Scope:** October–November 2026 development, with deployment status updated from the review.
+- **Scope:** October–November development plus the current subscription UI merge (`0fb540bf`, #443).
 - **Format:** English slide text; brief Vietnamese speaker notes in Markdown comments.
-- **Length:** 24 slides · approximately 20–25 minutes.
-- **Status:** content draft only. `slides.md`, `pages/`, and the exported deck are unchanged.
+- **Length:** 30 slides · approximately 25–30 minutes including selected short recordings.
+- **Status:** implemented in `slides.md` and `pages/da2-*.md`, with supplied screenshots, six playable recordings, and PDF poster frames.
 - **Inputs:** [review](review-content.md), [email thread](email.md), SE121 deck, and source references below.
 
 ## Presentation direction
@@ -15,6 +15,8 @@
 - Recap existing features briefly; focus on what the team implemented and learned.
 - Keep useful technical terms: entitlements, streaming, transactional outbox, Helm, GitOps.
 - Use screenshots for features and dashboards; a compact gallery for the technology recap.
+- Introduce new technologies before their implementation details: what they are, why used, and their role in Notopia.
+- Use the recorded AI and subscription flows as demonstrations, not as proof of complete UAT.
 - No broad claims about productivity, user adoption, production readiness, or solved user pain.
 - Remove the standalone everyday-UX/error-handling slide.
 - Finish with “Thank You”, not a questions slide.
@@ -46,7 +48,7 @@ Supervisor: Trần Thị Hồng Yến
 
 ### On-screen content
 
-1. SE121 recap and Đồ án 2 objectives
+1. SE121 recap, objectives, and new technologies
 2. Billing, subscriptions, and entitlement enforcement
 3. AI assistant and document lifecycle
 4. Kubernetes deployment and observability
@@ -111,13 +113,13 @@ Reuse a relevant SE121 screenshot if it still matches the application.
 | Collaborative editor | BlockNote, Yjs, Hocuspocus |
 | Services and contracts | Go, NestJS, REST/OpenAPI, gRPC |
 | Data and events | PostgreSQL, Meilisearch, Kafka/Redpanda, Redis/Valkey |
-| New integrations and operations | Stripe sandbox, AI SDK, Helm, Flux, OpenTelemetry, Grafana |
+| New integrations and operations | Stripe sandbox, Vercel AI SDK, Helm, Flux, OpenTelemetry, Grafana |
 
 ### Visual / capture later
 
 Reuse the SE121-style technology gallery (`components/TechstackGallery.vue`)
 for a brief recap. Show only selected technologies; no dependency-version tour.
-Stripe, AI SDK, Helm, and Flux may need separate labels in the eventual deck.
+Introduce the new technologies on the following three slides before discussing implementation.
 
 <!--
 - Nhắc ngắn vai trò từng nhóm công nghệ.
@@ -125,7 +127,80 @@ Stripe, AI SDK, Helm, and Flux may need separate labels in the eventual deck.
 - Không đi lại toàn bộ nội dung thư viện kỳ trước.
 -->
 
-## Slide 06 — Progress Through the Reporting Period
+## Slide 06 — New Technology: Vercel AI SDK
+
+### On-screen content
+
+**A TypeScript toolkit for building AI-powered applications**
+
+| Concept | What it provides | Use in Notopia |
+| --- | --- | --- |
+| Provider interface | A common API for different model providers | Connect to an OpenAI-compatible model endpoint |
+| Streaming | Deliver output incrementally | Show the assistant's response as it is generated |
+| Tool calling | Let a model request application-defined actions | Search notes, read indexed content, request a note edit |
+| Core and UI | Server generation APIs and client chat integration | NestJS AI service and React assistant |
+
+**The SDK is not the AI model; Notopia still implements permissions, quotas, and review.**
+
+### Visual / capture later
+
+Simple diagram: React assistant ↔ NestJS + AI SDK ↔ Model provider.
+Add a branch from the AI service to permission-checked note tools.
+
+<!--
+- Vercel AI SDK v6: bộ công cụ tích hợp, không phải model do nhóm tự huấn luyện.
+- Streaming: nhận kết quả dần; tool calling: model đề nghị gọi chức năng do nhóm định nghĩa.
+- Backend dùng streamText và provider OpenAI-compatible; frontend tích hợp chat.
+- Dùng SDK của Vercel không có nghĩa ứng dụng đang host trên Vercel.
+- BlockNote AI hỗ trợ thao tác editor; phân quyền, quota và review vẫn do ứng dụng kiểm soát.
+-->
+
+## Slide 07 — New Technology: Stripe Billing
+
+### On-screen content
+
+**Payment infrastructure integrated with workspace subscriptions**
+
+| Building block | Responsibility |
+| --- | --- |
+| Checkout | Stripe-hosted purchase page |
+| Customer Portal | Manage recurring subscriptions and payment details |
+| Webhooks | Notify the backend about payment and subscription changes |
+| Notopia Billing | Resolve workspace subscription state and plan entitlements |
+
+**Notopia UI → Stripe payment flow → Backend confirmation → Updated workspace access**
+
+**Project environment: Stripe sandbox · no live charges**
+
+<!--
+- Phân biệt UI trong Notopia với trang Checkout/Portal do Stripe host.
+- Webhook là thông báo server-to-server; trang redirect thành công không đủ xác nhận đã thanh toán.
+- Entitlement là quyền lợi theo gói do Billing của Notopia quản lý, không phải thay thế role.
+- Đây là tích hợp học tập trong sandbox, không phải sản phẩm đang thu tiền thật.
+-->
+
+## Slide 08 — New Technologies: Delivery and Observability
+
+### On-screen content
+
+| Technology | Basic role | Use in this project |
+| --- | --- | --- |
+| Kubernetes | Run and manage container workloads | Homelab development environment |
+| Helm | Package parameterized Kubernetes resources | Shared library and service charts |
+| Flux / GitOps | Reconcile declared configuration from sources such as Git | Version-controlled deployment configuration |
+| OpenTelemetry | Instrument and export telemetry | Go and Node service signals |
+| Grafana stack | Query and visualize operational signals | Prometheus metrics, Loki logs, Tempo traces |
+
+**Deployment describes how the system runs; observability helps explain what it is doing.**
+
+<!--
+- Giới thiệu vai trò, chưa đi vào YAML hoặc danh sách dependency.
+- GitOps: lưu trạng thái mong muốn trong Git; controller đối chiếu và áp dụng cấu hình.
+- Grafana hiển thị; Prometheus/Loki/Tempo đảm nhận dữ liệu metrics/logs/traces.
+- Phần sau minh họa bằng môi trường development và hai dashboard thực tế.
+-->
+
+## Slide 09 — Progress Through the Reporting Period
 
 ### On-screen content
 
@@ -135,7 +210,7 @@ Stripe, AI SDK, Helm, and Flux may need separate labels in the eventual deck.
 | October 25 | Billing service, subscription enforcement, revision sweeper |
 | November 3 | AI service integration, streaming, tools, and usage control |
 | November 24 | Billing reliability, selected sandbox UAT, Helm and homelab preparation |
-| Current update | Development environment deployed; monitoring dashboards available |
+| Current update | Development deployed; dashboards available; subscription UI merged and demo flows recorded |
 
 ### Visual / capture later
 
@@ -146,9 +221,10 @@ A simple timeline; avoid screenshots of private email.
 - Góp ý cô: streaming, quota, API key phía server, rate limit, container/Helm.
 - Báo cáo 24/11 chưa triển khai; review hiện tại cập nhật đã có development.
 - Phần AI đã báo cáo trước: tóm tắt tích hợp, không kể như mới hoàn thành sau 24/11.
+- Merge #443 bổ sung UI subscription; các video mới là minh họa tính năng.
 -->
 
-## Slide 07 — Workspace Billing
+## Slide 10 — Workspace Plans & Billing
 
 ### On-screen content
 
@@ -156,6 +232,7 @@ A simple timeline; avoid screenshots of private email.
 
 - Free, Plus, and Pro tiers
 - Workspace owners manage billing; the payer must be an owner
+- In-app plan comparison, subscription status, and payment responsibility
 - Stripe-hosted Checkout and Customer Portal
 - Billing service owns subscriptions, prices, and entitlements
 
@@ -165,15 +242,66 @@ A simple timeline; avoid screenshots of private email.
 
 ### Visual / capture later
 
-A short flow diagram; optionally add a Stripe sandbox Checkout capture.
+Use a cropped Plans & Billing screenshot.
+The existing `assets/plan-comparison.jpeg` is a candidate; check it against the current catalog before use.
 
 <!--
 - Một workspace có một payer; owner quản lý billing.
 - Stripe test mode, không nhận thanh toán thương mại thật.
-- Checkout/Portal do Stripe host ≠ đã hoàn tất UI billing trong app.
+- Merge #443 đã có UI trong app, không còn chỉ có API và trang Stripe.
+- Member xem/so sánh plan; owner mới thực hiện thay đổi và xem thông tin billing riêng.
+- UI có Become payer khi owner khác cần nhận trách nhiệm thanh toán.
 -->
 
-## Slide 08 — Plan Features and Limits
+## Slide 11 — Demo: Manage a Workspace Subscription
+
+### On-screen content
+
+**View the active plan → Manage billing → Stripe Customer Portal → Return to Notopia**
+
+- View the workspace's active Pro subscription
+- Open Manage billing in Stripe sandbox
+- Inspect the Customer Portal and return to the workspace
+- New purchases use Checkout; existing recurring changes use the portal
+
+**Workspace billing in Notopia, payment management in Stripe.**
+
+### Recorded demonstration
+
+**ShowManageSubscription** — the supplied clip demonstrates billing management, not an upgrade or new Checkout purchase.
+
+<!--
+- Video bắt đầu từ Pro đang active, mở Manage billing rồi quay lại app.
+- Không gọi clip này là bằng chứng đã demo upgrade hoặc Checkout.
+- Free → paid dùng Checkout; đổi recurring đang có thường chuyển qua Portal.
+-->
+
+## Slide 12 — Demo: Cancel a Subscription
+
+### On-screen content
+
+**Preview refund → Review the impact → Confirm cancellation → Refresh billing**
+
+- **Cancel now:** paid access ends immediately for the workspace
+- Show an estimated refund before confirmation
+- Recalculate the final amount when the user confirms
+- Request any eligible refund asynchronously
+- **End-of-period cancellation:** use Manage billing / Stripe Customer Portal
+
+**Cancellation confirmed ≠ refund already settled.**
+
+### Recorded demonstration
+
+**CancelSubscription** — the supplied clip shows Cancel now, the refund estimate, and the workspace returning to Free. It does not prove the refund has settled.
+
+<!--
+- Hai kiểu hủy khác nhau: Cancel now trong app và hủy cuối kỳ qua Portal.
+- Cancel now tác động paid access của mọi người trong workspace, không xóa workspace/note.
+- Refund là ước tính trước xác nhận; xử lý hoàn tiền bất đồng bộ.
+- Không gọi video hủy cuối kỳ là bằng chứng đã kiểm thử hủy ngay hoặc ngược lại.
+-->
+
+## Slide 13 — Plan Features and Limits
 
 ### On-screen content
 
@@ -198,7 +326,7 @@ Latest revision is retained even when older revisions expire.
 - Catalog có published_notes nhưng publish chưa triển khai; không quảng bá.
 -->
 
-## Slide 09 — Subscription Options
+## Slide 14 — Subscription Options
 
 ### On-screen content
 
@@ -222,7 +350,7 @@ Latest revision is retained even when older revisions expire.
 - Giá trên môi trường development cần đối chiếu catalog trước demo.
 -->
 
-## Slide 10 — Entitlement Enforcement Across Services
+## Slide 15 — Entitlement Enforcement Across Services
 
 ### On-screen content
 
@@ -237,6 +365,7 @@ Latest revision is retained even when older revisions expire.
 - Billing resolves the plan's features and limits
 - Services query Billing through gRPC
 - Workspace permissions still apply to every protected operation
+- The UI explains plan restrictions and offers a plan comparison / upgrade entry point
 
 ### Visual / capture later
 
@@ -247,9 +376,11 @@ Billing in the center, linked to Note, Document, and AI.
 - Kiểm tra entitlement qua gRPC, không cache tại service.
 - Vượt member limit sau downgrade: chặn tăng thêm, vẫn cho giảm/quản lý.
 - Không khẳng định Billing lỗi thì toàn bộ ứng dụng dừng.
+- Graph, members, revisions, trash và AI có thông tin/notice theo plan; backend vẫn enforce.
+- Catalog/UI hiện có nhãn published notes nhưng publish chưa hiện thực; không đưa vào tính năng đã làm.
 -->
 
-## Slide 11 — Making Billing State More Reliable
+## Slide 16 — Making Billing State More Reliable
 
 ### On-screen content
 
@@ -268,7 +399,7 @@ Billing in the center, linked to Note, Document, and AI.
 - Guard checkout trùng đã có code/test; UAT chưa hoàn tất.
 -->
 
-## Slide 12 — Payment Testing: Results and Gaps
+## Slide 17 — Billing Validation: Evidence and Gaps
 
 ### On-screen content
 
@@ -281,42 +412,52 @@ Billing in the center, linked to Note, Document, and AI.
 | Immediate cancellation and refund | Interrupted webhook recovery |
 | Plus monthly → Pro lifetime | Full recurring/yearly and plan-change coverage |
 
-These are selected API-level results, not complete billing UI or production validation.
+**Current UI demonstrations:** subscription management and immediate cancellation recordings.
+
+Selected API results and recorded UI paths are different evidence; neither establishes complete billing coverage.
 
 <!--
 - Dựa báo cáo 24/11 và UAT đã ghi nhận; không phải vừa chạy lại.
 - Không nói “thanh toán đã test đầy đủ”.
+- UI đã merge và có video theo cập nhật người dùng; chưa xem file hoặc chạy lại luồng.
+- Cần kiểm tra thêm pending confirmation, checkout bị hủy, member không có quyền, Portal và lỗi thanh toán.
 - Log nhạy cảm: cần xử lý, thu hồi session/token liên quan; chưa xác nhận đã xong.
 - Không chụp log, token hoặc dữ liệu khách hàng để minh họa.
 -->
 
-## Slide 13 — AI Assistant Integrated with Notes
+## Slide 18 — Demo: Find and Attach Notes
 
 ### On-screen content
 
-**Workspace assistant**
+**Two ways to provide note context**
 
-- Search and read accessible notes
-- Summarize selected course or project material
-- Attach note references to a conversation
-- Request changes to one existing target note per editing task
+| Flow | User action | Assistant behavior |
+| --- | --- | --- |
+| FindNote | Ask the assistant to find a note by topic | Search accessible notes in the current workspace |
+| AttachNote | Select a workspace note in the composer | Include an explicit note reference with the request |
 
-**Inline AI:** work with selected content inside the BlockNote editor.
+- Read indexed, committed content to answer or summarize
+- Keep tool activity visible alongside the streamed response
+- Attachments reference workspace notes; they are not arbitrary file uploads
 
-**Integration:** AI SDK streaming + Note / Authorization / Billing + Meilisearch.
+**Integration:** Vercel AI SDK + Note / Authorization / Billing + Meilisearch.
 
-### Visual / capture later
+### Recorded demonstrations
 
-Assistant with an attached note and visible tool activity; optional inline AI inset.
+**FindNote** — request → search tool activity → relevant note result.
+**AttachNote** — select note → visible reference → contextual request and response.
+Use two short excerpts rather than replaying the same conversation twice.
 
 <!--
 - UI đã báo cáo đầu tháng 10; backend tích hợp báo cáo đầu tháng 11.
 - API key phía server, không đưa key vào browser.
 - Search đọc nội dung đã Commit; không phải toàn bộ nội dung live chưa commit.
 - Prompt ví dụ: “Tóm tắt ghi chú tuần 5 thành các ý ôn tập.”
+- FindNote là model gọi search tool; AttachNote là người dùng chỉ định note tham chiếu.
+- Chỉ đính kèm note không chứng minh đã đọc toàn bộ nội dung live; có thể cần tool đọc bản indexed.
 -->
 
-## Slide 14 — AI Changes Require Review
+## Slide 19 — Demo: Review an AI Note Edit
 
 ### On-screen content
 
@@ -329,18 +470,45 @@ Assistant with an attached note and visible tool activity; optional inline AI in
 
 Current scope: one existing target note per task, not autonomous workspace management.
 
-### Visual / capture later
+### Recorded demonstration
 
-An AI edit proposal with Accept / Discard controls.
+**AIEditFile** — show the existing target note, requested edit, proposal, and the review action recorded.
+If the clip shows only Accept, explain Discard without claiming it was demonstrated.
 
 <!--
 - Demo trên note mẫu: yêu cầu sửa một đoạn, kiểm tra rồi Accept/Discard.
 - Không nói Discard hoàn tác mọi sửa đổi của cộng tác viên.
 - Accept ≠ Commit; auto-commit phụ thuộc plan.
-- Rehearse trước; không coi có source là demo đã chạy thành công.
+- AIEditFile là tên video/demo, không phải quyền sửa file tùy ý trên server.
+- Video đã quay theo cập nhật; kiểm tra nội dung và cắt đoạn phù hợp trước khi đưa vào deck.
 -->
 
-## Slide 15 — AI Quota and Guardrails
+## Slide 20 — Demo: Inline AI in the Editor
+
+### On-screen content
+
+**Open an inline AI prompt → Request text → Watch generation → Review before Commit**
+
+- Work directly with selected content in the BlockNote editor
+- Use the available inline action for the writing task
+- Keep the user in control of the proposed change
+- Apply the same workspace access and AI usage controls
+
+**Inline editing complements the workspace assistant; it is not a separate unrestricted AI service.**
+
+### Recorded demonstration
+
+**AIInlineEdit** — show the selection, actual action label, generated suggestion, and recorded review outcome.
+Use the action visible in the clip rather than promising unverified commands.
+
+<!--
+- Khác assistant: thao tác ngay trong ngữ cảnh editor.
+- BlockNote AI cung cấp tích hợp editor; backend AI dùng SDK và kiểm tra quota/quyền.
+- Dùng đúng tên lệnh trong video, không tự thêm translate/rewrite nếu chưa thấy.
+- Kết quả apply vẫn khác revision Commit và cập nhật search.
+-->
+
+## Slide 21 — AI Quota and Guardrails
 
 ### On-screen content
 
@@ -360,7 +528,7 @@ An AI edit proposal with Accept / Discard controls.
 - Tiếp tục task không tính thành credit mới; lỗi trước khi bắt đầu có thể hoàn credit.
 -->
 
-## Slide 16 — Collaboration, Commit, and Retention
+## Slide 22 — Collaboration, Commit, and Retention
 
 ### On-screen content
 
@@ -380,7 +548,7 @@ An AI edit proposal with Accept / Discard controls.
 - Document hiện giữ một replica: giới hạn phân phối business event, không phải Yjs.
 -->
 
-## Slide 17 — Kubernetes and GitOps
+## Slide 23 — Kubernetes and GitOps
 
 ### On-screen content
 
@@ -403,7 +571,7 @@ A compact deployment flow, not the full manifest tree.
 - Không dùng tên .sops.yaml làm bằng chứng secrets đã mã hóa.
 -->
 
-## Slide 18 — Development Environment
+## Slide 24 — Development Environment
 
 ### On-screen content
 
@@ -429,7 +597,7 @@ Optional QR code when the actual deck is updated.
 - Kiểm tra đăng nhập và kịch bản demo trước buổi báo cáo.
 -->
 
-## Slide 19 — Observability: Service Health
+## Slide 25 — Observability: Service Health
 
 ### On-screen content
 
@@ -455,7 +623,7 @@ Select a relevant service and time range with actual traffic.
 - Không có dữ liệu ≠ không có lỗi; p95 không phải benchmark đã xác nhận.
 -->
 
-## Slide 20 — Observability: Logs & Traces
+## Slide 26 — Observability: Logs & Traces
 
 ### On-screen content
 
@@ -480,7 +648,7 @@ Redact authorization headers, tokens, request bodies, and private note content.
 - Chọn ví dụ đã làm sạch; không tạo lỗi trên dữ liệu thật để chụp.
 -->
 
-## Slide 21 — Supporting Engineering Work
+## Slide 27 — Supporting Engineering Work
 
 ### On-screen content
 
@@ -499,27 +667,28 @@ Redact authorization headers, tokens, request bodies, and private note content.
 - Công cụ và tài liệu hỗ trợ maintainability; không tự suy thành giảm lỗi định lượng.
 -->
 
-## Slide 22 — Current Status
+## Slide 28 — Current Status
 
 ### On-screen content
 
 | Area | Status |
 | --- | --- |
 | Core collaboration | Existing SE121 foundation; persistence and retention improvements added |
-| Billing | Service and enforcement implemented; selected sandbox API UAT recorded |
-| AI | Assistant, inline integration, tools, review flow, and usage control implemented |
+| Billing | Service, enforcement, and in-app subscription UI implemented; Upgrade / Cancel recordings reported |
+| AI | Assistant, inline editing, tools, review, and usage control implemented; four feature recordings reported |
 | Deployment | Development environment deployed; not production |
 | Monitoring | Service Health and Logs & Traces dashboard definitions available |
-| Remaining work | Broader UAT, billing UI completion, further AI tools, production hardening |
+| Remaining work | Broader UI / API UAT, further AI tools, deployment verification, production hardening |
 
 <!--
 - Phân biệt: đã hiện thực / đã test một phần / trạng thái triển khai.
 - Development deployed theo cập nhật người dùng; phiên soạn nội dung không test live.
-- UI billing chưa được xác nhận hoàn thiện; không suy từ Stripe-hosted pages.
+- UI billing đã merge #443; còn cần kiểm thử rộng, không đồng nghĩa mọi nhánh đều đúng.
+- Video theo thông tin người dùng; chưa có file trong workspace để kiểm tra trực tiếp.
 - Publish workspace vẫn là thiết kế; không liệt kê như tính năng đã có.
 -->
 
-## Slide 23 — Next Implementation Steps
+## Slide 29 — Next Implementation Steps
 
 ### On-screen content
 
@@ -531,7 +700,8 @@ Redact authorization headers, tokens, request bodies, and private note content.
 
 **Completion and validation**
 
-- Complete workspace billing UI and broader sandbox UAT
+- Validate the merged billing UI: owner/member access, pending payments, cancellation, Portal changes, and retries
+- Broaden sandbox UAT: duplicate checkout, yearly/recurring changes, and interrupted webhook recovery
 - Verify development deployment flows, upgrades, and recovery
 - Address sensitive logging and continue security hardening
 
@@ -547,7 +717,7 @@ A simple two-column list: feature work / validation work.
 - Nâng dependency/ESM/history demo: đánh giá riêng, không chiếm phần kế hoạch chính.
 -->
 
-## Slide 24 — Thank You
+## Slide 30 — Thank You
 
 ### On-screen content
 
@@ -571,33 +741,41 @@ Trần Nguyễn Thái Bình · Nguyễn Thái Gia Nguyễn
 - **Current deployment:** review explicitly updates the status to development deployed.
   Do not reuse the November 24 “not yet deployed” sentence as the current status.
   No live application or cluster verification was performed while revising this file.
-- **Local checkout:** `notopia/` remains at `aaf1d819`; its homelab guidance describes
-  an older deferred/suspended state. Do not alter or deploy it as part of slide work.
-- **Dashboards:** missing from that local snapshot; both definitions were inspected
-  read-only on GitHub `main`. Capturing actual data still requires the user's Grafana session.
-- **Secrets:** the November email mentions encrypted manifests, but the local snapshot
-  contains plaintext review drafts. Avoid an encryption/readiness claim without current evidence.
+- **Local checkout:** inspected `0fb540bf` (`feat: add subscription, billing-related UI`, #443).
+  Source inspection establishes implementation, not live correctness. Do not change or deploy it for slide work.
+- **Dashboards:** both definitions exist locally. The supplied screenshots show Service Health workload/resource panels and one document/PostgreSQL trace in Tempo Explore, not the complete Logs & Traces dashboard.
+- **Deployment guidance:** local homelab AGENTS still describes suspended releases and
+  plaintext secret drafts; that is not a live-cluster status check. Keep the user's
+  development-deployed update, but make no encryption or production-readiness claim.
+- **Subscription UI:** inspected billing route, catalog comparison, owner/member behavior,
+  checkout confirmation, payer controls, immediate cancellation/refund preview, and plan notices.
+  Existing recurring changes route to Portal; immediate cancellation is distinct from period-end cancellation.
+- **Recorded media:** six supplied clips have been inspected and integrated as derived files in `public/demos/`, with poster frames. They demonstrate AI editing, note attachment, note search, inline generation, billing management, and immediate cancellation—not full regression coverage.
 - **Billing matrix/prices:** defaults from design §3, checked against local domain defaults
   and price seed. Deployed administrator-edited values may differ.
 - **AI allowance:** the design's “future AI service” wording is historical; the service is
   now implemented. Current quota unit is credit/task, not a measured provider-token quota.
-- **Publishing:** `published_notes` exists in the catalog, but publishing is not implemented.
-  Exclude it from the implemented-feature matrix.
+- **Publishing:** `published_notes` exists in the catalog and the merged UI displays its allowance,
+  but publishing is not implemented. Exclude it from the feature matrix and crop or explicitly
+  qualify that row if a captured comparison screen shows it.
 - **Verification:** historical sandbox results are selected manual API tests, not a fresh
-  run, complete UI coverage, or proof of production readiness.
+  run or proof of production readiness. New UI recordings supplement, not replace, that history.
 - **Demo:** rehearse assistant generation, Accept/Discard, Commit, and eventual search
   indexing on non-sensitive sample data.
 
 ### Capture checklist
 
 1. Existing workspace, note tree, collaborative editor.
-2. Optional Stripe sandbox Checkout; no customer/payment secrets.
-3. Assistant with attached note and visible tool activity.
-4. Proposed AI edit with Accept / Discard.
-5. Optional inline AI selection.
+2. Plans & Billing still extracted from ShowManageSubscription; billing management and CancelSubscription excerpts.
+3. FindNote and AttachNote excerpts with visible tool activity and note references.
+4. AIEditFile excerpt showing the proposal and recorded review action.
+5. InlineEdit excerpt with a prompt and generated content; initial five seconds of recording setup removed.
 6. Development environment at the supplied URL.
 7. Service Health: a useful time window with observed traffic.
 8. Logs & Traces: sanitized example with a trace ID if available.
+
+See [media placement and recording checklist](media-capture-plan.md) for the current 30-slide mapping.
+The concise [screenshot checklist](screenshot-checklist.md) lists final filenames and insertion examples.
 
 ### Sources
 
@@ -608,13 +786,27 @@ Trần Nguyễn Thái Bình · Nguyễn Thái Gia Nguyễn
 - [Implemented plan defaults](notopia/internal/billing/domain/plan.go)
 - [Default sandbox prices](notopia/internal/billing/seed/seed.go)
 - [Billing overview](notopia/docs/src/services/billing/index.md)
+- [Subscription UI merge #443](https://github.com/notopia-uit/notopia/pull/443)
+- [Plans & Billing implementation](notopia/packages/ui/src/components/billing/billing-settings.tsx)
+- [Plan comparison](notopia/packages/ui/src/components/billing/plan-comparison.tsx)
+- [Backend-confirmed checkout return](notopia/packages/ui/src/components/billing/checkout-return.tsx)
+- [Immediate cancellation and refund preview](notopia/packages/ui/src/components/billing/cancel-subscription-dialog.tsx)
+- [Billing queries and owner actions](notopia/packages/ui/src/hooks/use-workspace-billing.ts)
+- [Plan restriction notices](notopia/packages/ui/src/components/billing/plan-access-notice.tsx)
 - [AI overview](notopia/docs/src/services/ai/index.md)
+- [AI service / model integration](notopia/apps/ai/src/ai/ai.service.ts)
+- [Permission-checked note tools](notopia/apps/ai/src/ai/tools/custom-tools.ts)
+- [Assistant attachments and UI](notopia/packages/ui/src/components/assistant-view.tsx)
+- [AI SDK v6 overview](https://ai-sdk.dev/v6/docs/getting-started/navigating-the-library)
+- [AI SDK v6 tool calling](https://ai-sdk.dev/v6/docs/ai-sdk-core/tools-and-tool-calling)
+- [Stripe Customer Portal](https://docs.stripe.com/customer-management)
+- [Flux reconciliation concepts](https://fluxcd.io/flux/concepts/)
 - [Document overview](notopia/docs/src/services/document/index.md)
 - [November 24 report](notopia/docs/src/reports/2026-11-24.md)
 - [November 24 detailed report](notopia/docs/src/reports/2026-11-24-detail.md)
 - [Document replica limitation](notopia/docs/src/developer/limitations/document-replica-events.md)
-- [Service Health dashboard source — GitHub main](https://github.com/notopia-uit/notopia/blob/main/deploy/k8s/clusters/homelab/grafana/dashboard/service-health.yaml)
-- [Logs & Traces dashboard source — GitHub main](https://github.com/notopia-uit/notopia/blob/main/deploy/k8s/clusters/homelab/grafana/dashboard/logs-and-traces.yaml)
+- [Service Health dashboard source](notopia/deploy/k8s/clusters/homelab/grafana/dashboard/service-health.yaml)
+- [Logs & Traces dashboard source](notopia/deploy/k8s/clusters/homelab/grafana/dashboard/logs-and-traces.yaml)
 - [Development application](https://notopia.kevinnitro.id.vn/)
 - [Notopia Grafana folder](https://grafana.kevinnitro.id.vn/dashboards/f/notopia/?orgId=1)
 - [Earlier research brief](presentation-content.md) — historical evidence; use the review's updated deployment status.

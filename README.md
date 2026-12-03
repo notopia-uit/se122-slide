@@ -1,7 +1,9 @@
 # Notopia slides
 
-A Slidev presentation based on `se121-slide/`, retaining its academic theme,
-components, assets, tooling, and page structure without the original slide content.
+A 30-slide Slidev presentation for **Đồ án 2 · SE122.R11**, covering the SE121
+foundation, new technologies, workspace subscriptions, AI, and development deployment.
+English slide text, brief Vietnamese presenter notes, screenshots, and six playable
+demonstrations. The reference in `se121-slide/` is unchanged.
 
 ## Getting started
 
@@ -17,16 +19,71 @@ Open <http://localhost:3030>.
 
 ## Editing slides
 
-- `slides.md`: deck settings, cover, table of contents, and page imports.
-- `pages/`: placeholder sections using the reference project's filenames.
-- `components/`: reusable Vue components, copied unchanged.
-- `public/`: shared logos and images, copied unchanged.
-- `style.css`: shared styling, copied unchanged.
+- `slides.md`: deck settings, cover, roadmap, and page imports.
+- `pages/da2-*.md`: the complete presentation and Vietnamese presenter notes.
+- `components/CaptureFrame.vue`: screenshot placeholder / image component.
+- `components/DemoFrame.vue`: recorded video / poster / placeholder component.
+- `components/TechnologyOverview.vue`: selected existing technologies.
+- `public/`: place your screenshots here, e.g. `public/screenshots/workspace.png`.
+- `style.css`: deck styling.
+- `slide-top.vue`: per-slide footer and page numbers, including PDF export.
+- `slide-content.md`: detailed content draft and capture checklist.
+- `screenshot-checklist.md`: exact pictures to capture, filenames, and slide numbers.
+- `media-capture-plan.md`: existing recording placements and demo review steps.
+- `presentation-content.md`: research evidence and claim boundaries.
 - `.agents/`: the reference project's Slidev skill.
 
-Replace the placeholder content and update the title, author, and export filename
-in `slides.md`. The UI showcase is optional and is not imported by default.
-The reference project in `se121-slide/` is unchanged.
+The older template and `progress-*.md` pages remain in `pages/` but are not imported.
+Course, presenters, student IDs, and supervisor are filled in on the cover.
+
+### Add your images
+
+Find a `<CaptureFrame>` in a `pages/da2-*.md` file and add `src`:
+
+```vue
+<CaptureFrame
+  label="Workspace & collaborative editor"
+  src="/screenshots/workspace.png"
+/>
+```
+
+Keep the file under `public/screenshots/`; omit `public` from the URL.
+The component shows a labeled placeholder until `src` is provided. Screenshots
+are contained without cropping. No screenshots or generated images are required
+to run or build the deck. Redact credentials, private notes, and payment identifiers.
+
+All five image slots are filled. The missing billing screenshot was extracted
+from `ShowManageSubscription.mp4`; the workspace recap reuses the SE121 editor.
+`LogTrace.png` shows a Tempo trace, so the slide labels it as a trace example.
+
+### Add your recorded demonstrations
+
+Put sanitized H.264 MP4 clips in `public/videos/`. Add `src` and a `poster` to the
+matching `<DemoFrame>` in `pages/da2-billing.md` or `pages/da2-ai.md`:
+
+```vue
+<DemoFrame
+  label="AIEditFile"
+  src="/videos/ai-edit-file.mp4"
+  poster="/screenshots/ai-edit-review.png"
+/>
+```
+
+Set only `poster` for a still-image fallback. Video controls are manual; a poster
+is provided for PDF export. The six finished clips are in `public/demos/`, with
+matching posters in `public/screenshots/`. Browser bars are cropped, audio is
+removed, and the inline clip skips its first five seconds of recorder setup.
+Use the video fullscreen control for detailed demonstrations.
+
+The original uploads are preserved. **Before publishing**, remove the original
+root-level MP4s from the publishable `public/` directory: their browser bars show
+session URLs, and Slidev copies all public files to `dist/`. Use the cropped
+`demos/` copies for presentation; cropping does not sanitize the original files.
+The videos also show a catalog “published notes” allowance; publishing remains
+unimplemented and is not a demonstrated capability.
+
+Use Slidev's presenter mode to see the Vietnamese bullet notes. All 30 slides
+belong to the main talk; slide 30 is Thank You, with no Q&A appendices.
 
 ## Build and export
 

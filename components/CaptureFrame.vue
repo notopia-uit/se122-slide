@@ -1,14 +1,23 @@
 <script setup lang="ts">
-defineProps<{
+import { computed } from 'vue'
+
+const props = defineProps<{
   label: string
   hint?: string
   src?: string
 }>()
+
+const imageUrl = computed(() => {
+  if (!props.src) return undefined
+  return /^(https?:|data:|blob:)/.test(props.src)
+    ? props.src
+    : `${import.meta.env.BASE_URL}${props.src.replace(/^\//, '')}`
+})
 </script>
 
 <template>
   <figure class="capture-frame" :class="{ 'has-image': src }">
-    <img v-if="src" :src="src" :alt="label" />
+    <img v-if="src" :src="imageUrl" :alt="label" />
     <template v-else>
       <div class="capture-window"><i /><i /><i /></div>
       <div class="capture-body">
