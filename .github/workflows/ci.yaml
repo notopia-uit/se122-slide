@@ -16,6 +16,7 @@ on:
       - slides.md
       - snippets/**
       - style.css
+      - .github/workflows/ci.yaml
     tags:
       - 'v*.*.*'
 
@@ -37,7 +38,7 @@ jobs:
       - name: Install Playwright Browsers
         run: pnpm exec playwright install --with-deps chromium
       - name: Build site
-        run: pnpm build --base /notopia-slide/
+        run: pnpm build --base /se122-slide/
       - name: Export PDF
         run: pnpm export --output dist/notopia-slide.pdf
       - name: Setup Pages
